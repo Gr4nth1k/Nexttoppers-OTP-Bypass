@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Authenticator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="otp-root">
+    <div class="otp-wrapper">
+
+      <div class="otp-header">
+        <div class="otp-logo">
+          <i class="ti ti-shield-lock" aria-hidden="true"></i>
+        </div>
+        <div class="otp-title">OTP Authenticator</div>
+        <div class="otp-subtitle">Retrieve a one-time password for any mobile number</div>
+      </div>
+
+      <div class="otp-card">
+
+        <label class="field-label" for="mobileInput">Mobile number</label>
+        <div class="input-wrap">
+          <i class="ti ti-device-mobile input-icon" aria-hidden="true"></i>
+          <input
+            class="phone-input"
+            type="tel"
+            id="mobileInput"
+            placeholder="10-digit number"
+            maxlength="10"
+            inputmode="numeric"
+            autocomplete="tel"
+          >
+        </div>
+        <div class="error-msg" id="errorMsg" role="alert">
+          <i class="ti ti-alert-circle" aria-hidden="true"></i>
+          <span id="errorText">Please enter a valid 10-digit mobile number</span>
+        </div>
+
+        <button class="get-btn" id="getBtn">
+          <i class="ti ti-send" aria-hidden="true"></i>
+          <span id="getBtnLabel">Send OTP</span>
+        </button>
+
+        <div class="cooldown-bar-wrap" id="cooldownWrap">
+          <div class="cooldown-label">
+            <span>Resend available in</span>
+            <span id="cooldownSec">60s</span>
+          </div>
+          <div class="cooldown-track">
+            <div class="cooldown-fill" id="cooldownFill"></div>
+          </div>
+        </div>
+
+        <div class="otp-result" id="otpResult">
+          <hr class="divider">
+          <div class="result-label">Your one-time password</div>
+          <div class="otp-display">
+            <div class="otp-digits" id="otpDigits">——————</div>
+            <div class="otp-success-label">
+              <i class="ti ti-circle-check" aria-hidden="true"></i>
+              <span id="otpStatusText">OTP generated successfully</span>
+            </div>
+          </div>
+          <div class="otp-actions">
+            <button class="action-btn btn-copy" id="copyBtn">
+              <i class="ti ti-copy" aria-hidden="true"></i>
+              <span id="copyLabel">Copy OTP</span>
+            </button>
+            <button class="action-btn btn-clear" id="clearBtn">
+              <i class="ti ti-x" aria-hidden="true"></i>
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="debug-area" id="debugArea"></div>
+
+      </div>
+
+      <div class="footer-hint">OTP stays on screen until you clear it or request a new one</div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
